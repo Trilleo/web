@@ -10,7 +10,7 @@
 # only on purpose. Dependabot proposes updates monthly; keep the Node versions in step.
 
 # 1. Build the site with the workspace's pinned pnpm.
-FROM node:24.22.2-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c AS build
+FROM node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS build
 ENV COREPACK_ENABLE_DOWNLOAD_PROMPT=0 \
     SKIP_INSTALL_SIMPLE_GIT_HOOKS=1 \
     ASTRO_TELEMETRY_DISABLED=1 \
@@ -55,7 +55,7 @@ ARG GIT_SHA=unknown
 RUN printf '%s\n' "$GIT_SHA" > apps/web/dist/client/version.txt
 
 # 2. The Astro server. Its build bundles its dependencies, so there's no node_modules.
-FROM node:24.22.2-alpine3.24@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS app
+FROM node:24.22.3-alpine3.24@sha256:116b800c3754b440ee0aa3ed2f20f5bf3d99a554bfd9adeea09ea8017f6e85f5 AS app
 ENV NODE_ENV=production \
     HOST=0.0.0.0 \
     PORT=4321 \
@@ -69,7 +69,7 @@ EXPOSE 4321
 CMD ["node", "dist/server/entry.mjs"]
 
 # 3. Caddy with the static files (last, so it's also the default target).
-FROM caddy:2.11.6-alpine@sha256:d44355d3c2149dc580ce2cac735955d1c08d3d00882c30489c241aa51a5c10d9 AS web
+FROM caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0 AS web
 COPY deploy/Caddyfile /etc/caddy/Caddyfile
 COPY deploy/cloudflare-ips.txt /etc/caddy/cloudflare-ips.txt
 COPY --chmod=755 deploy/start-caddy.sh /usr/local/bin/start-caddy
